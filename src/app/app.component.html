@@ -1,0 +1,21 @@
+<h1>Inventario Básico</h1>
+
+<app-product-form
+  (productCreated)="addProduct($event)">
+</app-product-form>
+
+<hr>
+
+<app-product-list
+  [products]="products"
+  (productDeleted)="deleteProduct($event)">
+</app-product-list>
+
+<hr>
+
+<p>Total de productos: {{ products.length }}</p>
+<p>Suma total: {{ total | currency:'COP' }}</p>
+
+<div *ngIf="total > 100000">
+  ¡Gran inventario!
+</div>
